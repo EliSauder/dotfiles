@@ -4,6 +4,49 @@
   inputs,
   ...
 }:
+let
+  # SDK-style project files have no xmlns, but the upstream XSD uses the msbuild
+  # namespace, which lemminx's fileAssociations can't match. Merge the schema,
+  # strip the namespace, and make Target/Import optional (SDK projects have none).
+  msbuildRev = "a202579f4205143f4678f5610a71a7e6ba696b29";
+  msbuildXsd =
+    let
+      fetchXsd =
+        name: hash:
+        pkgs.fetchurl {
+          url = "https://raw.githubusercontent.com/dotnet/msbuild/${msbuildRev}/src/MSBuild/MSBuild/Microsoft.Build.${name}.xsd";
+          inherit hash;
+        };
+    in
+    pkgs.runCommand "msbuild-nonamespace.xsd" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+      python3 - ${fetchXsd "Core" "sha256-7VrOndFpz8OoTXk8qa1wp4SIl3QZmAb8nmx4H8oEw4I="} ${fetchXsd "CommonTypes" "sha256-M/6/ObfZ/9BWxy4DGShDUtM99TQlpC8CoJswLW6Wncs="} $out <<'EOF'
+      import re, sys
+      core, ct, out = sys.argv[1:4]
+      core = open(core, encoding="utf-8-sig").read()
+      ct = open(ct, encoding="utf-8-sig").read()
+      body = core[core.index(">", core.index("<xs:schema")) + 1 : core.rindex("</xs:schema>")]
+      ct = re.sub(r"<xs:redefine.*?</xs:redefine>", "", ct, flags=re.S)
+      ct = re.sub(r'<xs:include schemaLocation="Microsoft.Build.Core.xsd"\s*/>', "", ct)
+      s = ct[: ct.rindex("</xs:schema>")] + body + "</xs:schema>"
+      m = re.search(r'<xs:complexType name="SimpleItemType">.*?</xs:complexType>', s, re.S)
+      blk = m.group(0).replace('name="Include" type="xs:string" use="optional"', 'name="Include" type="xs:string" use="prohibited"')
+      s = s[: m.start()] + blk + s[m.end() :]
+      s = re.sub(r' targetNamespace="[^"]*"', "", s)
+      s = re.sub(r' xmlns:msb="[^"]*"', "", s)
+      s = s.replace("msb:", "")
+      s = s.replace('<xs:group ref="TargetOrImportType"/>', '<xs:group ref="TargetOrImportType" minOccurs="0"/>')
+      # Items contributed by common NuGet packages (e.g. Grpc.Tools)
+      extra = "".join(
+          f'<xs:element name="{n}" substitutionGroup="Item"><xs:complexType><xs:complexContent>'
+          '<xs:extension base="GenericItemType"><xs:attribute name="Include" type="xs:string" use="required"/>'
+          '<xs:anyAttribute processContents="skip"/></xs:extension></xs:complexContent></xs:complexType></xs:element>'
+          for n in ["Protobuf"]
+      )
+      s = s[: s.rindex("</xs:schema>")] + extra + "</xs:schema>"
+      open(out, "w").write(s)
+      EOF
+    '';
+in
 {
   #home.packages = [
   #  pkgs.dotnet-ef
@@ -399,6 +442,23 @@
             "svg"
           ];
           root_markers = [ ".git" ];
+          settings = {
+            xml = {
+              downloadExternalResources.enabled = true;
+              validation.enabled = true;
+              fileAssociations =
+                [
+                  {
+                    pattern = "**/*.{csproj,vbproj,fsproj,proj,props,targets,tasks,msbuildproj}";
+                    systemId = "file://${msbuildXsd}";
+                  }
+                  {
+                    pattern = "**/pom.xml";
+                    systemId = "https://maven.apache.org/xsd/maven-4.0.0.xsd";
+                  }
+                ];
+            };
+          };
         };
       };
       yamlls = {
