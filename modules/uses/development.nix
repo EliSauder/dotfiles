@@ -105,6 +105,8 @@ in
       pkgs.hl-log-viewer
       pkgs.wireshark
       pkgs.delve
+      pkgs.nodejs
+      pkgs.uv
       pkgs.gdlv
       pkgs.util-linux
       pkgs.parallel
