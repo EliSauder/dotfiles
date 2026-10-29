@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  pkgs-unstable,
   lib,
   ...
 }:
@@ -25,7 +26,7 @@ in
     prog.discord.enable = true;
     prog.syncthing.enable = true;
     home.packages = [
-      pkgs.prismlauncher
+      pkgs-unstable.prismlauncher
       pkgs.qbittorrent
     ];
 
