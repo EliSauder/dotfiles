@@ -33,6 +33,8 @@ in
     module.general-linux.enable = pkgs.stdenv.isLinux;
     module.general-darwin.enable = pkgs.stdenv.isDarwin;
 
+    prog.kicad.enable = true;
+
     prog.inkscape.enable = true;
     prog.libreoffice = {
       enable = true;

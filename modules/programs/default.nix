@@ -3,47 +3,48 @@
 }:
 {
   imports = [
-    ./syncthing
-    ./grc
-    ./gsmartcontrol
-    ./nmtui
-    ./kubecolor
-    ./qutebrowser
-    ./dolphin
-    ./remmina
     ./1password
-    ./librewolf
-    ./discord
     ./bash
+    ./direnv
+    ./discord
+    ./dolphin
     ./firefox
+    ./fish
     ./floorp
+    ./ghostty
     ./git
     ./git-worktree-switcher
+    ./grc
+    ./gsmartcontrol
     ./inkscape
+    ./kicad
     ./kitty
+    ./kubecolor
     ./libreoffice
+    ./librewolf
+    ./mopidy
+    ./mpc
+    ./mpd
+    ./ncmpcpp
     ./nemo
     ./neovim
+    ./nmtui
     ./obs
     ./obsidian
+    ./qutebrowser
     ./reaper
+    ./remmina
+    ./rmpc
+    ./sesh
     ./spacedrive
     ./ssh
-    ./wezterm
-    ./ghostty
-    ./fish
     ./starship
-    ./tmux
-    ./sesh
-    ./zoxide
-    ./direnv
-    ./mopidy
-    ./mpd
-    ./rmpc
+    ./syncthing
     ./tauon
-    ./mpc
-    ./vimpc
-    ./ncmpcpp
     ./teams
+    ./tmux
+    ./vimpc
+    ./wezterm
+    ./zoxide
   ];
 }
