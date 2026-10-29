@@ -1,4 +1,11 @@
-{ ... }:
+{
+  lib,
+  pkgs,
+  ...
+}:
+let
+  isDarwin = pkgs.stdenv.isDarwin;
+in
 {
   nixpkgs.overlays = [
     (final: prev: {
@@ -12,12 +19,14 @@
             {
               "x86_64-linux" = "linux-x64";
               "aarch64-linux" = "linux-arm64";
+              "aarch64-darwin" = "osx-arm64";
             }
             .${system};
           foreignRid =
             {
               "x86_64-linux" = "linux-arm64";
               "aarch64-linux" = "linux-x64";
+              "aarch64-darwin" = "osx-x64";
             }
             .${system};
         in
@@ -31,9 +40,11 @@
           };
 
           nativeBuildInputs = [
-            final.autoPatchelfHook
             final.makeWrapper
             final.unzip
+          ]
+          ++ lib.optionals (!isDarwin) [
+            final.autoPatchelfHook
           ];
 
           buildInputs = [ final.stdenv.cc.cc ];
@@ -92,6 +103,7 @@
             platforms = [
               "x86_64-linux"
               "aarch64-linux"
+              "aarch64-darwin"
             ];
             mainProgram = "dotnet-easydotnet";
           };
@@ -104,11 +116,13 @@
             {
               "x86_64-linux" = "linux-x64";
               "aarch64-linux" = "linux-arm64";
+              "aarch64-darwin" = "osx-x64";
             }
             .${final.stdenv.hostPlatform.system};
           hashes = {
             "x86_64-linux" = "sha256-loD9Y7r5USv4/5NyYP2j6MQCkDMQuqEbtfJNav326sY=";
             "aarch64-linux" = "sha256-in0clOmiUJHmBJ5pCuk7uPtdEhHnyeshs0wWQAyovos=";
+            "aarch64-darwin" = "sha256-nQ1MTG6RRHruGQYNUFwwofuOkFIjevKZUFvdA766W70=";
           };
         in
         final.stdenvNoCC.mkDerivation rec {
@@ -152,6 +166,7 @@
             platforms = [
               "x86_64-linux"
               "aarch64-linux"
+              "aarch64-darwin"
             ];
             mainProgram = "roslyn-language-server";
           };
