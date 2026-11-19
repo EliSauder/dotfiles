@@ -127,6 +127,7 @@ in
       pkgs.k9s
       pkgs-unstable.fluxcd
       pkgs.gettext
+      pkgs.gh-stack
       #pkgs.dotnet-ef
       pkgs.pgadmin4-desktopmode
       pkgs.grpcurl

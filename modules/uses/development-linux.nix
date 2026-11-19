@@ -19,6 +19,8 @@ in
         text = ''
           build --disk_cache=~/.cache/bazel/disk-cache
           common --repo_contents_cache=~/.cache/bazel/repo-cache
+          build --experimental_disk_cache_gc_max_size=60G
+          build --experimental_disk_cache_gc_max_age=14d
         '';
       };
     };
