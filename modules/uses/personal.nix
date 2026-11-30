@@ -28,6 +28,7 @@ in
     home.packages = [
       pkgs-unstable.prismlauncher
       pkgs.qbittorrent
+      pkgs.claude-code
     ];
 
     prog.mopidy = {

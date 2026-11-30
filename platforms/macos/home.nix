@@ -18,6 +18,7 @@ in
   nixpkgs.config.allowUnfreePredicate =
     let
       whitelist = map lib.getName [
+        pkgs.claude-code
         pkgs.firefox
         pkgs.firefox-bin
         pkgs.firefox-bin-unwrapped
