@@ -9,6 +9,13 @@ let
   cfg = config.prog.tmux;
   homeDir = config.home.homeDirectory;
   isDarwin = pkgs.stdenv.isDarwin;
+  noSwapRun = lib.optionalString pkgs.stdenv.isLinux "${pkgs.systemd}/bin/systemd-run --user --scope --slice=app.slice -p MemorySwapMax=0 -- ";
+  seshPopup = pkgs.writeShellScript "tmux-sesh-popup" ''
+    exec ${pkgs.sesh}/bin/sesh connect "$(
+      ${pkgs.sesh}/bin/sesh list --icons - i |
+        ${pkgs.gum}/bin/gum filter --limit 1 --no-sort --fuzzy --placeholder 'Pick a sesh' --height 50 --prompt='⚡' --no-strip-ansi
+    )"
+  '';
 in
 {
   options.prog = {
@@ -108,7 +115,7 @@ in
           bind-key -T copy-mode-vi 'v' send -X begin-selection
           bind-key -T copy-mode-vi 'y' send -X copy-selection
 
-          bind k display-popup -E -w 40% "sesh connect \"$(sesh list --icons - i | gum filter --limit 1 --no-sort --fuzzy --placeholder 'Pick a sesh' --height 50 --prompt='⚡' --no-strip-ansi)\""
+          bind k display-popup -E -w 40% "${noSwapRun}${seshPopup}"
 
           unbind '"'
           unbind %
@@ -118,13 +125,13 @@ in
           unbind r
           bind r source-file ~/.config/tmux/tmux.conf
 
-          bind a run '${pkgs.tmux-harpoon}/bin/tmux-harpoon -a'
-          bind A run '${pkgs.tmux-harpoon}/bin/tmux-harpoon -A'
-          bind m run '${pkgs.tmux-harpoon}/bin/tmux-harpoon -e'
-          bind n run '${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 1'
-          bind t run '${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 2'
-          bind f run '${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 3'
-          bind s run '${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 4'
+          bind a run '${noSwapRun}${pkgs.tmux-harpoon}/bin/tmux-harpoon -a'
+          bind A run '${noSwapRun}${pkgs.tmux-harpoon}/bin/tmux-harpoon -A'
+          bind m run '${noSwapRun}${pkgs.tmux-harpoon}/bin/tmux-harpoon -e'
+          bind n run '${noSwapRun}${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 1'
+          bind t run '${noSwapRun}${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 2'
+          bind f run '${noSwapRun}${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 3'
+          bind s run '${noSwapRun}${pkgs.tmux-harpoon}/bin/tmux-harpoon -s 4'
 
           if-shell 'test -n "$SSH_CLIENT"' \
             'source-file ${tmuxRemote}'
