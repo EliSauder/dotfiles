@@ -17,8 +17,8 @@ in
   config = lib.mkIf (cfg.enable && !isDarwin) {
     home.packages = [
       pkgs.kicad
-      pkgs.kicadAddons.kikit
-      pkgs.kicadAddons.kikit-library
+      #pkgs.kicadAddons.kikit
+      #pkgs.kicadAddons.kikit-library
     ];
   };
 }

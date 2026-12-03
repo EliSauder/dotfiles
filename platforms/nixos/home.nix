@@ -27,6 +27,7 @@ in
         pkgs.winbox
         pkgs.terraform
         pkgs.obsidian
+        pkgs.claude-code
       ];
     in
     pkg: builtins.elem (lib.getName pkg) whitelist;

@@ -47,7 +47,7 @@ in
 
     catppuccin = {
       enable = true;
-      cache = true;
+      cache.enable = true;
       accent = "teal";
       flavor = "mocha";
       btop.enable = true;
