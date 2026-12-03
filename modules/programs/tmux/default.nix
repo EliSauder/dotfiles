@@ -16,6 +16,7 @@ let
         ${pkgs.gum}/bin/gum filter --limit 1 --no-sort --fuzzy --placeholder 'Pick a sesh' --height 50 --prompt='⚡' --no-strip-ansi
     )"
   '';
+  coreLimitRun = lib.optionalString pkgs.stdenv.isLinux "${pkgs.systemd}/bin/systemd-run --user --scope -p CPUQuota=200% -- ";
 in
 {
   options.prog = {
@@ -96,7 +97,7 @@ in
             if isDarwin then
               "set-option -g default-command '${pkgs.reattach-to-user-namespace}/bin/reattach-to-user-namespace -l $SHELL'"
             else
-              ""
+              "set-option -g default-command '${coreLimitRun} \"$SHELL\" -l'"
           }
           set -g default-terminal "screen-256color"
           set -g remain-on-exit off
