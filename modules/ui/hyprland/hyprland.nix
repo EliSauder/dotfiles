@@ -12,6 +12,10 @@ let
   systemXdgPortal =
     inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
   usedForWork = builtins.elem "work" specialArgs.uses;
+  # Only protect terminals that move their shells into separate cgroups.
+  launchTerminal = "uwsm app${
+    lib.optionalString (cfg.terminal.exeName == "ghostty") " -p MemorySwapMax=0"
+  } -- ${cfg.commandPrefix}${lib.getExe' cfg.terminal.package cfg.terminal.exeName}";
 in
 {
   imports = [
@@ -76,7 +80,7 @@ in
   config = lib.mkIf cfg.enable {
     ui.waybar = {
       enable = true;
-      terminal.cmd = "${cfg.commandPrefix}${lib.getExe' cfg.terminal.package cfg.terminal.exeName}";
+      terminal.cmd = launchTerminal;
     };
 
     ui.rofi = {
@@ -89,6 +93,17 @@ in
 
     ui.hypridle = {
       enable = true;
+    };
+
+    xdg.configFile."systemd/user/session.slice.d/60-no-swap.conf".text = ''
+      [Slice]
+      MemorySwapMax=0
+    '';
+
+    systemd.user.services = {
+      waybar.Service.Slice = "session.slice";
+      hypridle.Service.Slice = "session.slice";
+      mako.Service.Slice = "session.slice";
     };
 
     catppuccin.hyprland.enable = true;
@@ -146,7 +161,6 @@ in
 
         ''}/bin/setupScreenshotsFolder.sh";
 
-        launchTerminal = "uwsm app -- ${cfg.commandPrefix}${lib.getExe' cfg.terminal.package cfg.terminal.exeName}";
         launchBrowser = "uwsm app -- ${cfg.commandPrefix}${lib.getExe' cfg.browser.package cfg.browser.exeName}";
         launchFileManager = "uwsm app -- ${cfg.commandPrefix}${lib.getExe' cfg.fileManager.package cfg.fileManager.exeName}";
         launchGnomeTerminal = "uwsm app -- ${cfg.commandPrefix}gnome-terminal";

@@ -49,7 +49,8 @@ let
   startupscript = "${pkgs.writeShellScriptBin "start.sh" ''
     #!/bin/sh
 
-    ${pkgs.fish}/bin/fish -i -l -c 'exec ${pkgs.sesh}/bin/sesh connect default'
+    # tmux puts pane applications in separate, swappable scopes on Linux.
+    exec ${lib.optionalString pkgs.stdenv.isLinux "${pkgs.systemd}/bin/systemd-run --user --scope --slice=app.slice -p MemorySwapMax=0 -- "}${pkgs.fish}/bin/fish -i -l -c 'exec ${pkgs.sesh}/bin/sesh connect default'
   ''}/bin/start.sh";
 in
 {
@@ -115,7 +116,10 @@ in
       enableZshIntegration = true;
       package = cfg.package;
 
-      settings = settings;
+      settings = settings // {
+        linux-cgroup = "always";
+        linux-cgroup-hard-fail = true;
+      };
 
       themes = themes;
     };

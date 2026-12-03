@@ -149,7 +149,7 @@ in
             #format = "{icon} {volume}%";
             #format-muted = "🔇 sssh..";
             scroll-step = 1;
-            on-click = "${pkgs.pavucontrol}/bin/pavucontrol";
+            on-click = "uwsm app -- ${pkgs.pavucontrol}/bin/pavucontrol";
             format-icons = [
               "<span color='#808080'>  </span>"
               "<span color='#FFFF66'>  </span>"
