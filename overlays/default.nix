@@ -15,5 +15,8 @@
     ./omnisharp
     ./easy-dotnet-server.nix
     ./nixgl.nix
+    ./ddb-mcp.nix
+    ./dnd-oracle.nix
+    ./claude-code.nix
   ];
 }

@@ -26,9 +26,11 @@ in
     prog.discord.enable = true;
     prog.syncthing.enable = true;
     home.packages = [
-      pkgs-unstable.prismlauncher
+      pkgs.prismlauncher
       pkgs.qbittorrent
       pkgs.claude-code
+      pkgs.ddb-mcp
+      pkgs.dnd-oracle
     ];
 
     prog.mopidy = {
