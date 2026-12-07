@@ -137,6 +137,7 @@ in
       pkgs.bazel_9
 
       pkgs.kubectl-cnpg
+      pkgs.kubelogin-oidc
       pkgs.kubectl-tree
       pkgs.kubectl-graph
       pkgs.kubectl-ktop
