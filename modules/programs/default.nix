@@ -5,6 +5,7 @@
   imports = [
     ./1password
     ./bash
+    ./bb-clientd
     ./direnv
     ./discord
     ./dolphin

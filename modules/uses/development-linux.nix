@@ -13,17 +13,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.file = {
-      ".bazelrc" = {
-        enable = true;
-        text = ''
-          build --disk_cache=~/.cache/bazel/disk-cache
-          common --repo_contents_cache=~/.cache/bazel/repo-cache
-          build --experimental_disk_cache_gc_max_size=30G
-          build --experimental_disk_cache_gc_max_age=30d
-        '';
-      };
-    };
     home.packages = [
       #pkgs.mqtt-explorer
       pkgs.inotify-info

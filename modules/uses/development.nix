@@ -65,6 +65,7 @@ in
     module.development-darwin.enable = pkgs.stdenv.isDarwin;
 
     prog.direnv.enable = true;
+    prog.bb-clientd.enable = true;
 
     prog.grc.enable = true;
 

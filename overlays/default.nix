@@ -1,6 +1,7 @@
 { config, ... }:
 {
   imports = [
+    ./bb-clientd.nix
     ./impl.nix
     ./qutebrowser-dev.nix
     ./catppuccin-startpage
