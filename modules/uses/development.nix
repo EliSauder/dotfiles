@@ -134,7 +134,7 @@ in
       pkgs.grpcui
       pkgs.nuget-to-json
       pkgs.winbox4
-      pkgs.bazel_9
+      pkgs.bazelisk
 
       pkgs.kubectl-cnpg
       pkgs.kubelogin-oidc
