@@ -14,8 +14,8 @@ let
     local defaults = import '${pkgs.bb-clientd}/share/bb-clientd/bb_clientd_defaults.jsonnet';
     defaults {
       clusters:: {},
-      casBlocksSizeBytes:: 30 * 1024 * 1024 * 1024,
-      filePoolSizeBytes:: 30 * 1024 * 1024 * 1024,
+      casBlocksSizeBytes:: 60 * 1024 * 1024 * 1024,
+      filePoolSizeBytes:: 60 * 1024 * 1024 * 1024,
       mount+: {
         ${lib.optionalString pkgs.stdenv.isLinux "fuse+: { allowOther: false },"}
       },
