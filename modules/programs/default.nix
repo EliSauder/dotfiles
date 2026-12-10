@@ -33,6 +33,7 @@
     ./obs
     ./obsidian
     ./qutebrowser
+    ./rea
     ./reaper
     ./remmina
     ./rmpc

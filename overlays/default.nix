@@ -18,5 +18,6 @@
     ./ddb-mcp.nix
     ./dnd-oracle.nix
     ./claude-code.nix
+    ./rea.nix
   ];
 }

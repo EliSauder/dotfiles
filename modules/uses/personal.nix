@@ -24,6 +24,7 @@ in
   config = lib.mkIf cfg.enable {
     prog.reaper.enable = true;
     prog.discord.enable = true;
+    prog.rea.enable = true;
     prog.syncthing.enable = true;
     home.packages = [
       pkgs.prismlauncher
