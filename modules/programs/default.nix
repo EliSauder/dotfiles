@@ -1,0 +1,52 @@
+{
+  ...
+}:
+{
+  imports = [
+    ./1password
+    ./bash
+    ./bb-clientd
+    ./direnv
+    ./discord
+    ./dolphin
+    ./firefox
+    ./fish
+    ./floorp
+    ./ghostty
+    ./git
+    ./git-worktree-switcher
+    ./grc
+    ./gsmartcontrol
+    ./inkscape
+    ./kicad
+    ./kitty
+    ./kubecolor
+    ./libreoffice
+    ./librewolf
+    ./mopidy
+    ./mpc
+    ./mpd
+    ./ncmpcpp
+    ./nemo
+    ./neovim
+    ./nmtui
+    ./obs
+    ./obsidian
+    ./qutebrowser
+    ./rea
+    ./reaper
+    ./remmina
+    ./rmpc
+    ./sesh
+    ./spacedrive
+    ./ssh
+    ./starship
+    ./syncthing
+    ./tauon
+    ./teams
+    ./tmux
+    ./vimpc
+    ./wezterm
+    ./zoxide
+  ];
+}
