@@ -22,6 +22,15 @@ let
       outputPathPersistency+: {
         localFileUploadConcurrency: 4,
       },
+      // Check completeness before demultiplexing strips the instance prefix;
+      // CAS lookups must use the original instance name (e.g. local/projects).
+      blobstore+: {
+        local underlyingActionCache = super.actionCache,
+        actionCache: { completenessChecking: {
+          backend: underlyingActionCache,
+          maximumTotalTreeSizeBytes: 64 * 1024 * 1024,
+        } },
+      },
     }
   '';
   cleanup = pkgs.writeShellScript "cleanup-bb-clientd" ''
