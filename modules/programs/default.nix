@@ -32,6 +32,7 @@
     ./nmtui
     ./obs
     ./obsidian
+    ./open-pencil
     ./qutebrowser
     ./rea
     ./reaper

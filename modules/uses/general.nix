@@ -36,6 +36,7 @@ in
     prog.kicad.enable = true;
 
     prog.inkscape.enable = true;
+    prog.open-pencil.enable = true;
     prog.libreoffice = {
       enable = true;
       commandPrefix = cfg.commandPrefix;

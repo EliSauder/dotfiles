@@ -19,5 +19,6 @@
     ./dnd-oracle.nix
     ./claude-code.nix
     ./rea.nix
+    ./open-pencil.nix
   ];
 }
