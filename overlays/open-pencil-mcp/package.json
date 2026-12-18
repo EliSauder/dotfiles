@@ -1,0 +1,9 @@
+{
+  "name": "dotfiles-open-pencil-mcp",
+  "version": "0.18.0",
+  "private": true,
+  "dependencies": {
+    "@open-pencil/mcp": "0.18.0",
+    "jsonc-parser": "3.3.1"
+  }
+}

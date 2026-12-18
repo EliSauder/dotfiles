@@ -20,5 +20,6 @@
     ./claude-code.nix
     ./rea.nix
     ./open-pencil.nix
+    ./open-pencil-mcp
   ];
 }
