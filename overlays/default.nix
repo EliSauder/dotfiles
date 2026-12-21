@@ -17,6 +17,7 @@
     ./nixgl.nix
     ./ddb-mcp.nix
     ./dnd-oracle.nix
+    ./obsidian-mcp.nix
     ./claude-code.nix
     ./rea.nix
     ./open-pencil.nix

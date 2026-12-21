@@ -12,6 +12,7 @@ in
   imports = [
     ../programs
     ../ui
+    ./personal-obsidian.nix
   ];
 
   options.module = {
@@ -45,6 +46,7 @@ in
         open-pencil.enable = true;
         dndbeyond.enable = true;
         dnd-oracle.enable = true;
+        obsidian.enable = true;
       };
     };
 
@@ -52,6 +54,7 @@ in
       enableDiscordRpc = true;
     };
 
+    # The vault itself, its settings and its plugin lists: personal-obsidian.nix.
     prog.obsidian.enable = true;
 
     prog.rmpc.enable = true;

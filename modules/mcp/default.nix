@@ -21,6 +21,7 @@
 }:
 let
   mcpLib = import ./lib.nix { inherit lib pkgs; };
+  jsonConfig = import ../lib/json-config.nix { inherit lib pkgs; };
   cfg = config.mcp;
 
   clientNames = lib.attrNames cfg.clients;
@@ -143,15 +144,25 @@ let
   enabledClients = lib.filterAttrs (_: client: client.enable) cfg.clients;
   enabledServers = lib.filterAttrs (_: server: server.enable) cfg.servers;
 
+  # One update per server, so a client's own additions to an entry survive.
   targets = lib.mapAttrsToList (name: client: {
     inherit name;
-    inherit (client) configFile key;
-    servers = lib.mapAttrs (_: client.formatServer) (
-      lib.filterAttrs (_: server: server.clients == null || lib.elem name server.clients) enabledServers
-    );
+    file = client.configFile;
+    updates =
+      lib.mapAttrsToList
+        (server: definition: {
+          path = [
+            client.key
+            server
+          ];
+          value = client.formatServer definition;
+        })
+        (
+          lib.filterAttrs (_: server: server.clients == null || lib.elem name server.clients) enabledServers
+        );
   }) enabledClients;
 
-  wanted = builtins.filter (target: target.servers != { }) targets;
+  wanted = builtins.filter (target: target.updates != [ ]) targets;
 in
 {
   imports = [ ./servers ];
@@ -206,7 +217,14 @@ in
 
     home.activation.mcpServers = lib.mkIf (wanted != [ ]) (
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${lib.getExe (mcpLib.mkConfigScript { targets = wanted; })}
+        run ${
+          lib.getExe (
+            jsonConfig.mkConfigScript {
+              name = "mcp-config";
+              targets = wanted;
+            }
+          )
+        }
       ''
     );
   };
