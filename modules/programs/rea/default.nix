@@ -181,11 +181,22 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    home.packages = [ cfg.finalPackage ];
+  config = lib.mkMerge [
+    # Declared whether or not the CLI is installed, so `mcp.servers.rea.enable`
+    # stands on its own; enabling it installs the wrapped package.
+    {
+      mcp.servers.rea = {
+        package = cfg.finalPackage;
+        args = [ "mcp" ];
+      };
+    }
 
-    home.file.".claude/skills/reverse-engineer-anything" = lib.mkIf cfg.installSkill {
-      source = "${cfg.package}/lib/node_modules/rea-agents/skills/reverse-engineer-anything";
-    };
-  };
+    (lib.mkIf cfg.enable {
+      home.packages = [ cfg.finalPackage ];
+
+      home.file.".claude/skills/reverse-engineer-anything" = lib.mkIf cfg.installSkill {
+        source = "${cfg.package}/lib/node_modules/rea-agents/skills/reverse-engineer-anything";
+      };
+    })
+  ];
 }

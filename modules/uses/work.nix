@@ -27,5 +27,14 @@ in
     ];
 
     prog.teams.enable = true;
+
+    mcp = {
+      clients.copilot.enable = true;
+
+      servers = {
+        rea.enable = true;
+        open-pencil.enable = true;
+      };
+    };
   };
 }

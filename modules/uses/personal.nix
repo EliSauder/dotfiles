@@ -29,10 +29,24 @@ in
     home.packages = [
       pkgs.prismlauncher
       pkgs.qbittorrent
-      pkgs.claude-code
-      pkgs.ddb-mcp
-      pkgs.dnd-oracle
     ];
+
+    prog.claude-code.enable = true;
+
+    mcp = {
+      clients = {
+        claude-code.enable = true;
+        # The Claude desktop app; only ever installed on the macs.
+        claude-desktop.enable = pkgs.stdenv.hostPlatform.isDarwin;
+      };
+
+      servers = {
+        rea.enable = true;
+        open-pencil.enable = true;
+        dndbeyond.enable = true;
+        dnd-oracle.enable = true;
+      };
+    };
 
     prog.mopidy = {
       enableDiscordRpc = true;

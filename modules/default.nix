@@ -10,6 +10,7 @@ let
 in
 {
   imports = [
+    ./mcp
     ./uses
     ./platforms
     ./sops.nix

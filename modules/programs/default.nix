@@ -6,6 +6,7 @@
     ./1password
     ./bash
     ./bb-clientd
+    ./claude-code
     ./direnv
     ./discord
     ./dolphin
