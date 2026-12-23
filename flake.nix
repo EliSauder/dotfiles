@@ -84,6 +84,18 @@
       url = "github:bearpro/easy-dotnet-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Builds Python programs from their uv.lock.
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+    };
   };
 
   outputs =

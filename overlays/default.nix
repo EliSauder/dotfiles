@@ -18,6 +18,7 @@
     ./ddb-mcp.nix
     ./dnd-oracle.nix
     ./logic-pro-mcp.nix
+    ./mcp-musescore.nix
     ./obsidian-mcp.nix
     ./claude-code.nix
     ./rea.nix

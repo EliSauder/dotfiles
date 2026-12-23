@@ -49,6 +49,8 @@ in
         obsidian.enable = true;
         # Logic Pro only exists on the macs.
         logic-pro.enable = pkgs.stdenv.hostPlatform.isDarwin;
+        # MuseScore is only installed on the macs, outside of nix.
+        musescore.enable = pkgs.stdenv.hostPlatform.isDarwin;
       };
     };
 
