@@ -47,6 +47,8 @@ in
         dndbeyond.enable = true;
         dnd-oracle.enable = true;
         obsidian.enable = true;
+        # Logic Pro only exists on the macs.
+        logic-pro.enable = pkgs.stdenv.hostPlatform.isDarwin;
       };
     };
 

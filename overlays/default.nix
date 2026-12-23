@@ -17,6 +17,7 @@
     ./nixgl.nix
     ./ddb-mcp.nix
     ./dnd-oracle.nix
+    ./logic-pro-mcp.nix
     ./obsidian-mcp.nix
     ./claude-code.nix
     ./rea.nix
