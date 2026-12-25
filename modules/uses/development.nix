@@ -49,11 +49,13 @@ in
   config = lib.mkIf cfg.enable {
 
     home.sessionPath = [
+      "$HOME/.zvm/bin"
       "$HOME/.dotnet/tools"
     ];
 
     home.sessionVariables = {
       DOTNET_ROOT = "${dotnet-combined cfg.enableDotnet7}";
+      ZVM_INSTALL = "$HOME/.zvm/self";
     };
     nixpkgs.config = lib.mkIf cfg.enableDotnet7 {
       permittedInsecurePackages = [
@@ -103,6 +105,7 @@ in
 
     home.packages = [
       pkgs.yq
+      pkgs.zvm
       pkgs.hl-log-viewer
       pkgs.wireshark
       pkgs.delve
@@ -116,7 +119,6 @@ in
       pkgs.go
       pkgs.gotools
       #pkgs.dotnet-outdated
-      pkgs.zig
       #pkgs.rust-bin.stable.latest.default
       pkgs.pandoc
       pkgs.texliveFull
