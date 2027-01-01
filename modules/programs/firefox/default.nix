@@ -49,7 +49,7 @@ in
       # Home Manager only allows these when it also installs Firefox
       languagePacks = lib.optionals isLinux [
         "en-US"
-        "jp-JP"
+        "ja"
       ];
       profiles = {
         personal = {
