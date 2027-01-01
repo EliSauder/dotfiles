@@ -966,6 +966,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_7": {
+      "locked": {
+        "lastModified": 1798703951,
+        "narHash": "sha256-nQAwnpTmcUIDa69zhFZA75nCjxIBDa08l4Eq1ZQAhQ0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "32495c760d5d963a175b0048d9447612acc3574f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts_3",
@@ -1069,7 +1085,8 @@
         "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
         "systems": "systems_6",
-        "uv2nix": "uv2nix"
+        "uv2nix": "uv2nix",
+        "vstenv": "vstenv"
       }
     },
     "rose-pine-hyprcursor": {
@@ -1266,6 +1283,38 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "vstenv": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_7",
+        "vstenv-src": "vstenv-src"
+      },
+      "locked": {
+        "path": "./vstenv",
+        "type": "path"
+      },
+      "original": {
+        "path": "./vstenv",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "vstenv-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798769043,
+        "narHash": "sha256-RzHaUL0PIx/8CmVPXqvRBxEbSUHFeBPdn70HW1BOGu4=",
+        "owner": "dguedry",
+        "repo": "vstenv",
+        "rev": "992ecf94a8072fa35b2887b3c0493890db08a046",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dguedry",
+        "ref": "v0.1.349",
+        "repo": "vstenv",
         "type": "github"
       }
     },
