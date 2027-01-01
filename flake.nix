@@ -185,6 +185,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "nixos";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
@@ -209,6 +210,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "nixos";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
