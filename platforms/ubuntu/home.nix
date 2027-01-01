@@ -11,6 +11,7 @@ let
   nixGLStart = "${pkgs.nixgl.auto.nixGLDefault}/bin/nixGL ";
   username = specialArgs.username;
   uses = specialArgs.uses;
+  useNvidia = specialArgs.useNvidia;
 in
 {
   nixpkgs.config.allowUnfreePredicate =
@@ -53,7 +54,7 @@ in
 
   platform.linux = {
     enable = true;
-    useNvidia = true;
+    useNvidia = useNvidia;
     commandPrefix = nixGLStart;
     username = username;
   };

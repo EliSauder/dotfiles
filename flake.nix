@@ -131,6 +131,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "darwin";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
@@ -158,6 +159,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "darwin";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
@@ -235,6 +237,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "ubuntu";
+            useNvidia = true;
             uses = [
               "work"
               "development"
@@ -261,6 +264,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "ubuntu";
+            useNvidia = true;
             uses = [
               "work"
               "development"
