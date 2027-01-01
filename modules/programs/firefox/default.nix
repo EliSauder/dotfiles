@@ -7,13 +7,16 @@
 let
   cfg = config.prog.firefox;
   isLinux = pkgs.stdenv.isLinux;
+  # On the Mac the system configuration installs Firefox, from Homebrew: 1Password
+  # refuses a browser without its vendor's signature, and wrapping breaks it. The
+  # profile, its settings and its extensions still come from here.
   pkg =
     if isLinux then
       pkgs.firefox.override {
         nativeMessagingHosts = [ pkgs.gnome-browser-connector ];
       }
     else
-      pkgs.firefox-bin;
+      null;
   configHome =
     if isLinux then
       "${config.xdg.configHome}/mozilla/firefox"
@@ -43,7 +46,8 @@ in
       enable = true;
       package = pkg;
       configPath = configHome;
-      languagePacks = [
+      # Home Manager only allows these when it also installs Firefox
+      languagePacks = lib.optionals isLinux [
         "en-US"
         "jp-JP"
       ];
