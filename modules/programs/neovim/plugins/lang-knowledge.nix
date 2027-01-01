@@ -437,7 +437,6 @@ in
           filetypes = [
             "xml"
             "xsd"
-            "xsl"
             "xslt"
             "svg"
           ];
@@ -446,17 +445,16 @@ in
             xml = {
               downloadExternalResources.enabled = true;
               validation.enabled = true;
-              fileAssociations =
-                [
-                  {
-                    pattern = "**/*.{csproj,vbproj,fsproj,proj,props,targets,tasks,msbuildproj}";
-                    systemId = "file://${msbuildXsd}";
-                  }
-                  {
-                    pattern = "**/pom.xml";
-                    systemId = "https://maven.apache.org/xsd/maven-4.0.0.xsd";
-                  }
-                ];
+              fileAssociations = [
+                {
+                  pattern = "**/*.{csproj,vbproj,fsproj,proj,props,targets,tasks,msbuildproj}";
+                  systemId = "file://${msbuildXsd}";
+                }
+                {
+                  pattern = "**/pom.xml";
+                  systemId = "https://maven.apache.org/xsd/maven-4.0.0.xsd";
+                }
+              ];
             };
           };
         };
@@ -471,9 +469,6 @@ in
           ];
           filetypes = [
             "yaml"
-            "yaml.docker-compose"
-            "yaml.gitlab"
-            "yaml.helm-values"
           ];
           root_markers = [
             ".git"
@@ -658,7 +653,7 @@ in
         config = {
           filetypes = [ "proto" ];
           cmd = [
-            "protobuf-language-server"
+            "protols"
           ];
           root_markers = [
             ".git"
@@ -696,7 +691,8 @@ in
             "go"
             "gomod"
             "gowork"
-            "gotmpl"
+            "gotexttmpl"
+            "gohtmltmpl"
           ];
 
           root_markers = [
@@ -735,7 +731,7 @@ in
       };
       zls = {
         enable = true;
-        package = pkgs.zls;
+        package = pkgs-unstable.zls;
         config = {
 
           cmd = [ "zls" ];
@@ -763,17 +759,17 @@ in
       #    "ziggy_schema"
       #  ];
       #};
-      superhtml = {
-        enable = true;
-        package = pkgs.superhtml;
-        config = {
-          cmd = [
-            "${pkgs.superhtml}/bin/superhtml"
-            "lsp"
-          ];
-          filetypes = [ "superhtml" ];
-        };
-      };
+      #superhtml = {
+      #  enable = true;
+      #  package = pkgs.superhtml;
+      #  config = {
+      #    cmd = [
+      #      "${pkgs.superhtml}/bin/superhtml"
+      #      "lsp"
+      #    ];
+      #    filetypes = [ "superhtml" ];
+      #  };
+      #};
       #nil_ls = {
       #  enable = true;
       #  config = {
