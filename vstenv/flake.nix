@@ -1,11 +1,13 @@
 {
-  description = "Windows music software on NixOS through VST Environment";
+  description = "Windows music software on Linux through VST Environment";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     vstenv-src = { url = "github:dguedry/vstenv/v0.1.349"; flake = false; };
   };
   outputs = { self, nixpkgs, vstenv-src }:
     let
+      # The only one that works: vstenv downloads prebuilt x86_64 Wine and
+      # yabridge, and the plugins are x86_64 too.
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       version = "0.1.349";

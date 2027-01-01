@@ -97,9 +97,11 @@
       inputs.pyproject-nix.follows = "pyproject-nix";
     };
 
-    # Windows music software on NixOS. Keeps its own nixpkgs, which it was
-    # built and tested against.
-    vstenv.url = "path:./vstenv";
+    # Windows music software on Linux.
+    vstenv = {
+      url = "path:./vstenv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

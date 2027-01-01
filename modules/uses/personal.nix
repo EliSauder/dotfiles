@@ -3,7 +3,6 @@
   pkgs,
   pkgs-unstable,
   lib,
-  distro,
   ...
 }:
 let
@@ -25,7 +24,7 @@ in
 
   config = lib.mkIf cfg.enable {
     prog.reaper.enable = true;
-    prog.vstenv.enable = distro == "nixos";
+    prog.vstenv.enable = pkgs.stdenv.hostPlatform.isLinux;
     prog.discord.enable = true;
     prog.rea.enable = true;
     prog.syncthing.enable = true;
