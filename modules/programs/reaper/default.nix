@@ -15,10 +15,6 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = [
       pkgs.reaper
-    ]
-    ++ lib.optionals pkgs.stdenv.isLinux [
-      pkgs.winetricks
-      pkgs.wineWow64Packages.yabridge
     ];
   };
 }

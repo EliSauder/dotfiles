@@ -8,6 +8,7 @@
 let
   username = specialArgs.username;
   uses = specialArgs.uses;
+  useNvidia = specialArgs.useNvidia;
 in
 {
   nixpkgs.config.allowUnfreePredicate =
@@ -40,7 +41,7 @@ in
 
   platform.linux = {
     enable = true;
-    useNvidia = true;
+    useNvidia = useNvidia;
     username = username;
   };
 

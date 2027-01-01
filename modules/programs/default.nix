@@ -48,6 +48,7 @@
     ./teams
     ./tmux
     ./vimpc
+    ./vstenv
     ./wezterm
     ./zoxide
   ];

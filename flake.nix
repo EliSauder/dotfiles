@@ -96,6 +96,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.pyproject-nix.follows = "pyproject-nix";
     };
+
+    # Windows music software on Linux.
+    vstenv = {
+      url = "path:./vstenv";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -127,6 +133,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "darwin";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
@@ -154,6 +161,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "darwin";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
@@ -181,6 +189,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "nixos";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
@@ -205,6 +214,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "nixos";
+            useNvidia = false;
             uses = [
               "personal"
               "development"
@@ -229,6 +239,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "ubuntu";
+            useNvidia = true;
             uses = [
               "work"
               "development"
@@ -255,6 +266,7 @@
           extraSpecialArgs = {
             inherit inputs system;
             distro = "ubuntu";
+            useNvidia = true;
             uses = [
               "work"
               "development"
